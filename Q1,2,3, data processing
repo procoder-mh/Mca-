@@ -1,0 +1,35 @@
+Q1, Q2 and Q3: Data Preprocessing. 
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+# POINT 1: Load Dataset
+df = pd.read_csv("dataset.csv")
+
+# POINT 2: Display Data
+print(df.head())
+
+# POINT 3: Check Information
+print(df.info())
+print(df.isnull().sum())
+
+# POINT 4: Remove Duplicates
+df = df.drop_duplicates()
+
+# POINT 5: Handle Missing Values
+for col in df.columns:
+    if df[col].dtype == "object":
+        df[col] = df[col].fillna(df[col].mode()[0])
+    else:
+        df[col] = df[col].fillna(df[col].mean())
+
+# POINT 6: Encode Categorical Data
+df = pd.get_dummies(df, dtype=int)
+
+# POINT 7: Apply Scaling
+scaler = MinMaxScaler()
+df[df.select_dtypes(include="number").columns] = scaler.fit_transform(
+    df.select_dtypes(include="number")
+)
+
+# POINT 8: Display Final Data
+print(df.head())
