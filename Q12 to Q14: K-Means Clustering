@@ -1,0 +1,33 @@
+Q12 to Q14: K-Means Clustering 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+# POINT 1: Load Dataset
+df = pd.read_csv("dataset.csv")
+
+# POINT 2: Select Numeric Columns
+X = df.select_dtypes(include="number")
+X = X.fillna(X.mean())
+
+# POINT 3: Apply Scaling
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+
+# POINT 4: Apply K-Means
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+df["Cluster"] = model.fit_predict(X)
+
+# POINT 5: Display Clusters
+print(df.head())
+print(df["Cluster"].value_counts())
+
+# POINT 6: Visualize Clusters
+plt.scatter(X[:, 0], X[:, 1], c=df["Cluster"])
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.title("Customer Clusters")
+plt.show()
