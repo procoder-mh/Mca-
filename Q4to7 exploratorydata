@@ -1,0 +1,37 @@
+Q4 to Q7: Exploratory Data Analysis (EDA) 
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# POINT 1: Load Dataset
+df = pd.read_csv("dataset.csv")
+
+# POINT 2: Display Data
+print(df.head())
+print(df.describe())
+
+# POINT 3: Statistical Measures
+print("Mean:\n", df.mean(numeric_only=True))
+print("Median:\n", df.median(numeric_only=True))
+print("Mode:\n", df.mode().iloc[0])
+
+# POINT 4: Histogram
+df.hist(figsize=(8, 6))
+plt.show()
+
+# POINT 5: Box Plot
+sns.boxplot(data=df.select_dtypes("number"))
+plt.show()
+
+# POINT 6: Correlation Heatmap
+sns.heatmap(df.corr(numeric_only=True), annot=True)
+plt.show()
+
+# POINT 7: Scatter Plot
+cols = df.select_dtypes("number").columns
+if len(cols) >= 2:
+    plt.scatter(df[cols[0]], df[cols[1]])
+    plt.xlabel(cols[0])
+    plt.ylabel(cols[1])
+    plt.show()
