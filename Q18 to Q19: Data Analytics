@@ -1,0 +1,29 @@
+Q18 to Q19: Data Analytics Dashboard import pandas as pd
+import matplotlib.pyplot as plt
+
+# POINT 1: Load Dataset
+df = pd.read_csv("dataset.csv")
+
+# POINT 2: Display Information
+print(df.head())
+print(df.describe())
+
+# POINT 3: Calculate Summary
+print("Total Records:", len(df))
+
+# POINT 4: Product / Disease Analysis
+column = "Product"       # For Q18
+# column = "Disease"     # For Q19
+
+print(df[column].value_counts())
+
+# POINT 5: Display Graph
+df[column].value_counts().plot(kind="bar")
+plt.title("Category Analysis")
+plt.xlabel(column)
+plt.ylabel("Count")
+plt.show()
+
+# POINT 6: Display Histogram
+df.select_dtypes("number").hist()
+plt.show
