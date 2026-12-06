@@ -1,0 +1,27 @@
+Q15 to Q17: Market Basket Analysis (Apriori) import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+# POINT 1: Load Dataset
+df = pd.read_csv("dataset.csv")
+
+# POINT 2: Create Transactions
+transactions = df.groupby("TransactionID")["Item"].apply(list).tolist()
+
+# POINT 3: Convert into Boolean Data
+te = TransactionEncoder()
+data = te.fit_transform(transactions)
+basket = pd.DataFrame(data, columns=te.columns_)
+
+# POINT 4: Find Frequent Items
+items = apriori(basket, min_support=0.2, use_colnames=True)
+print(items)
+
+# POINT 5: Generate Association Rules
+if len(items) > 0 and items["itemsets"].apply(len).max() >= 2:
+    rules = association_rules(items, metric="confidence",
+                              min_threshold=0.5)
+    print(rules[["antecedents", "consequents",
+                 "support", "confidence"]])
+else:
+    print("No association rules found")
