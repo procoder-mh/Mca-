@@ -1,0 +1,42 @@
+Q8 to Q11: Classification 
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# POINT 1: Load Dataset
+df = pd.read_csv("dataset.csv")
+
+# POINT 2: Remove Missing Values
+df = df.dropna()
+
+# POINT 3: Separate Input and Output
+X = pd.get_dummies(df.drop("target", axis=1))
+y = df["target"]
+
+# POINT 4: Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# POINT 5: Decision Tree
+m1 = DecisionTreeClassifier()
+m1.fit(X_train, y_train)
+p1 = m1.predict(X_test)
+
+# POINT 6: Logistic Regression
+m2 = LogisticRegression(max_iter=1000)
+m2.fit(X_train, y_train)
+p2 = m2.predict(X_test)
+
+# POINT 7: Compare Accuracy
+print("Decision Tree:", accuracy_score(y_test, p1))
+print("Logistic Regression:", accuracy_score(y_test, p2))
+
+# POINT 8: Confusion Matrix
+print(confusion_matrix(y_test, p1))
+print(confusion_matrix(y_test, p2))
+
+Change target according to your dataset: Q8 Loan -> Loan_Status | Q9 Titanic -> Survived | Q10 Heart Disease -> target | Q11 Wine Quality -> quality
